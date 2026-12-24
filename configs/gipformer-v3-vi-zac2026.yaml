@@ -1,0 +1,43 @@
+# Runtime configuration for the N150 personal voice-to-text container (v1)
+
+model:
+  name: "UnternAI/gipformer-v3-vi-zac2026"
+  dir: "/root/voice2text/model"
+  encoder: "encoder.onnx"
+  decoder: "decoder.onnx"
+  joiner: "joiner.onnx"
+  tokens: "tokens.txt"
+  sample_rate: 16000
+  feature_dim: 80
+  num_threads: 1
+  decoding_method: "modified_beam_search"
+  max_active_paths: 4
+
+audio:
+  sample_rate: 16000
+  channels: 1
+  max_duration_sec: 300
+  chunk_sec: 30
+  download_timeout_sec: 90
+  ffmpeg_bin: "ffmpeg"
+  yt_dlp_bin: "yt-dlp"
+  js_runtime: "deno"
+
+url_policy:
+  allowlist_domains:
+    - "youtube.com"
+    - "www.youtube.com"
+    - "m.youtube.com"
+    - "youtu.be"
+  allowed_path_prefixes:
+    - "/shorts/"
+    - "/watch"
+
+server:
+  host: "127.0.0.1"
+  port: 8000
+  secret_path_env: "APP_SECRET_PATH"
+  default_secret_path: "mom-voice"
+  max_pending_jobs: 2
+  job_ttl_sec: 300
+  poll_interval_ms: 1500
